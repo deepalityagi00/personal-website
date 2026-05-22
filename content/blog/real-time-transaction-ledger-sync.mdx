@@ -1,0 +1,60 @@
+---
+title: "How I built real-time ledger sync"
+description: "I fixed slow and unreliable transaction sync so customers could see balance changes faster and trust the numbers."
+date: "2026-04-10"
+tags:
+  - Fintech
+  - Ledgers
+  - Backend
+featured: true
+---
+
+One of the most useful things I built in fintech was a better way to sync
+ledger entries to an accounting system and show wallet balance changes in near
+real time.
+
+<!-- more -->
+
+## The problem
+
+The old setup was hard to trust.
+
+- Sync jobs ran every 15 minutes.
+- Jobs picked random entries, so timing was unpredictable.
+- We hit third-party API limits even when workers were mostly idle.
+- Customers and support teams could not answer a simple question: "When will
+  this show up?"
+
+That created confusion for customers and extra work for support.
+
+## What I changed
+
+I replaced the old Celery-based flow with a Kafka-based design.
+
+The new setup had three clear paths:
+
+- real-time sync when a transaction changed
+- a backup job to catch anything missed
+- a manual sync path for user-triggered cases
+
+I also added per-integration concurrency control, so each customer's external
+sync stayed within safe limits. On top of that, I kept the sync steps
+idempotent so retries were safe.
+
+## The result
+
+The sync became predictable instead of random.
+
+- Architecture-driven rate-limit errors dropped close to zero.
+- NPS recovered because customers could trust the sync again.
+- The design was easier to extend for future accounting integrations.
+
+This work also helped support the real-time passbook experience, where
+customers could see balance changes faster and with more confidence.
+
+## What I learned
+
+People trust backend systems when the timing is clear, the numbers make sense,
+and failures are easy to recover from. Good system design is not only about
+throughput. It is also about making the product easier for customers and
+support teams to trust every day.

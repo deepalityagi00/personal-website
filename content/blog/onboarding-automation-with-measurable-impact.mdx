@@ -1,0 +1,52 @@
+---
+title: "How I cut onboarding failures"
+description: "I turned a manual onboarding process into a self-serve flow that cut failures and reduced back-and-forth with engineering."
+date: "2026-03-05"
+tags:
+  - Automation
+  - Operations
+  - Fintech
+featured: true
+---
+
+I worked on a customer onboarding flow that was too manual and too slow. It
+depended on emails, Jira tickets, and engineering help for basic setup work.
+
+<!-- more -->
+
+## The problem
+
+Customers had to wait while teams passed setup work around. If account mappings
+were wrong, ledger sync failed and those failures turned into more tickets for
+engineering.
+
+This was not only a new customer problem. Failed syncs kept creating extra
+cleanup work for the team.
+
+## What I changed
+
+I built a self-serve onboarding flow where customers could set up their card
+accounts and GL mappings during signup.
+
+I also built a recovery flow for failed syncs:
+
+- the product showed a clear error message
+- the customer could fix the mapping in settings
+- they could click a retry button and run the sync again
+
+So instead of waiting days for an engineer to fix and rerun the sync, customers
+could often solve the issue themselves in minutes.
+
+## The result
+
+- Onboarding failures dropped from **60% to 20%**.
+- CSAT improved by **30%**.
+- Engineering time spent on repeated setup tickets dropped close to zero.
+- Support and customers could handle far more of the flow without engineering.
+
+## What I learned
+
+Automation works best when it solves the real support problem, not just the
+first screen a customer sees. The biggest win here was not only speeding up
+signup. It was giving customers and support a clear way to fix problems without
+getting stuck in a queue.

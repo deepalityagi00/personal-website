@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss version="2.0" xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+    <channel>
+        <title>Deepali Tyagi RSS Feed</title>
+        <link>http://localhost:3000</link>
+        <description>Senior Software Engineer delivering production fintech systems, from real-time transaction ledgers to onboarding automation and cross-squad backend ownership.</description>
+        <lastBuildDate>Fri, 22 May 2026 22:18:01 GMT</lastBuildDate>
+        <docs>https://validator.w3.org/feed/docs/rss2.html</docs>
+        <generator>Next.js + feed</generator>
+        <language>en</language>
+        <copyright>All rights reserved 2026, Deepali Tyagi</copyright>
+        <item>
+            <title><![CDATA[How I built real-time ledger sync]]></title>
+            <link>http://localhost:3000/blog/real-time-transaction-ledger-sync/</link>
+            <guid isPermaLink="false">http://localhost:3000/blog/real-time-transaction-ledger-sync/</guid>
+            <pubDate>Fri, 10 Apr 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[I fixed slow and unreliable transaction sync so customers could see balance changes faster and trust the numbers.]]></description>
+            <content:encoded><![CDATA[One of the most useful things I built in fintech was a better way to sync
+ledger entries to an accounting system and show wallet balance changes in near
+real time.]]></content:encoded>
+            <author>deepalityagi00@gmail.com (Deepali Tyagi)</author>
+        </item>
+        <item>
+            <title><![CDATA[How I cut onboarding failures]]></title>
+            <link>http://localhost:3000/blog/onboarding-automation-with-measurable-impact/</link>
+            <guid isPermaLink="false">http://localhost:3000/blog/onboarding-automation-with-measurable-impact/</guid>
+            <pubDate>Thu, 05 Mar 2026 00:00:00 GMT</pubDate>
+            <description><![CDATA[I turned a manual onboarding process into a self-serve flow that cut failures and reduced back-and-forth with engineering.]]></description>
+            <content:encoded><![CDATA[I worked on a customer onboarding flow that was too manual and too slow. It
+depended on emails, Jira tickets, and engineering help for basic setup work.]]></content:encoded>
+            <author>deepalityagi00@gmail.com (Deepali Tyagi)</author>
+        </item>
+    </channel>
+</rss>

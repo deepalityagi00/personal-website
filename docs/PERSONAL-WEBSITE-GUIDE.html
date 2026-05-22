@@ -1,0 +1,791 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <title>Deepali Personal Website Guide</title>
+  <style>
+    @page {
+      size: A4;
+      margin: 18mm;
+    }
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Helvetica, Arial, sans-serif;
+      max-width: 860px;
+      margin: 0 auto;
+      line-height: 1.55;
+      color: #111827;
+      font-size: 11pt;
+      background: white;
+    }
+    h1 {
+      font-size: 24pt;
+      border-bottom: 3px solid #312e81;
+      padding-bottom: 10px;
+      margin: 0 0 16px;
+      color: #111827;
+    }
+    h2 {
+      font-size: 16pt;
+      margin-top: 28px;
+      color: #1f2937;
+      page-break-after: avoid;
+    }
+    h3 {
+      font-size: 12.5pt;
+      margin-top: 20px;
+      color: #1f2937;
+    }
+    p, li {
+      color: #374151;
+    }
+    table {
+      border-collapse: collapse;
+      width: 100%;
+      margin: 12px 0 20px;
+      font-size: 10pt;
+    }
+    th, td {
+      border: 1px solid #d1d5db;
+      padding: 8px 10px;
+      text-align: left;
+      vertical-align: top;
+    }
+    th {
+      background: #eef2ff;
+      color: #111827;
+    }
+    code, pre {
+      font-family: Menlo, Monaco, "SFMono-Regular", monospace;
+      font-size: 9pt;
+    }
+    pre {
+      background: #f8fafc;
+      border: 1px solid #e5e7eb;
+      padding: 12px;
+      border-radius: 10px;
+      white-space: pre-wrap;
+    }
+    code {
+      background: #f3f4f6;
+      padding: 2px 5px;
+      border-radius: 5px;
+    }
+    ul, ol {
+      padding-left: 22px;
+    }
+    hr {
+      border: none;
+      border-top: 1px solid #e5e7eb;
+      margin: 28px 0;
+    }
+    .callout {
+      border-left: 5px solid #4f46e5;
+      background: #eef2ff;
+      padding: 12px 14px;
+      border-radius: 8px;
+      margin: 12px 0 18px;
+    }
+    .diagram {
+      margin: 16px 0 22px;
+      border: 1px solid #d1d5db;
+      border-radius: 14px;
+      padding: 12px;
+      background: #fcfcff;
+      page-break-inside: avoid;
+    }
+    .small {
+      font-size: 9.5pt;
+      color: #6b7280;
+    }
+    .grid-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 14px;
+    }
+    .card {
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      padding: 12px;
+      background: #fff;
+    }
+    svg {
+      width: 100%;
+      height: auto;
+    }
+  </style>
+</head>
+<body><h1>Deepali Personal Website Guide</h1>
+<p>This guide explains your website in a <strong>visual, beginner-friendly way</strong>.</p>
+<p>It covers:</p>
+<ol>
+<li>how the project works</li>
+<li>how the data flows</li>
+<li>what TypeScript is doing in this project</li>
+<li>exactly which files you should edit for blogs, experience, profile info, and deployment</li>
+<li>how to run locally, push to GitHub, and host it</li>
+</ol>
+<hr>
+<h2>1. Big picture: what this project is</h2>
+<p>Your website is a <strong>static personal portfolio + blog</strong> built with:</p>
+<ul>
+<li><strong>Next.js 15</strong></li>
+<li><strong>App Router</strong></li>
+<li><strong>TypeScript</strong></li>
+<li><strong>Tailwind CSS</strong></li>
+<li><strong>MDX</strong> for blog posts</li>
+</ul>
+<h3>Simple meaning</h3>
+<ul>
+<li><strong>Next.js</strong> builds the site pages</li>
+<li><strong>TypeScript</strong> helps catch coding mistakes before runtime</li>
+<li><strong>Tailwind</strong> handles styling</li>
+<li><strong>MDX</strong> lets you write blog posts like Markdown files with extra React support</li>
+<li><strong>Static export</strong> means the site builds into plain files that can be hosted easily</li>
+</ul>
+<div class="diagram">
+<svg viewBox="0 0 820 270" xmlns="http://www.w3.org/2000/svg">
+  <rect x="20" y="80" width="150" height="80" rx="16" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/>
+  <text x="95" y="112" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2937">Your content</text>
+  <text x="95" y="136" text-anchor="middle" font-size="14" fill="#374151">resume, profile, blogs</text>
+
+  <rect x="245" y="80" width="150" height="80" rx="16" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+  <text x="320" y="112" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2937">TypeScript files</text>
+  <text x="320" y="136" text-anchor="middle" font-size="14" fill="#374151">lib/*.ts, app/*.tsx</text>
+
+  <rect x="470" y="80" width="150" height="80" rx="16" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="545" y="112" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2937">Next.js build</text>
+  <text x="545" y="136" text-anchor="middle" font-size="14" fill="#374151">npm run build</text>
+
+  <rect x="650" y="80" width="150" height="80" rx="16" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="725" y="112" text-anchor="middle" font-size="18" font-weight="700" fill="#1f2937">Static website</text>
+  <text x="725" y="136" text-anchor="middle" font-size="14" fill="#374151">out/ folder + hosting</text>
+
+  <path d="M170 120 L245 120" stroke="#4b5563" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M395 120 L470 120" stroke="#4b5563" stroke-width="3" marker-end="url(#arrow)"/>
+  <path d="M620 120 L650 120" stroke="#4b5563" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <defs>
+    <marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#4b5563"/>
+    </marker>
+  </defs>
+</svg>
+</div>
+
+<hr>
+<h2>2. Project flow diagram</h2>
+<p>This is the most important idea to understand:</p>
+<blockquote>
+<p><strong>You do not usually edit complicated page logic first.</strong>
+Most of the time, you only update the <strong>content files</strong>.</p>
+</blockquote>
+<div class="diagram">
+<svg viewBox="0 0 820 430" xmlns="http://www.w3.org/2000/svg">
+  <rect x="40" y="20" width="220" height="80" rx="16" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/>
+  <text x="150" y="50" text-anchor="middle" font-size="18" font-weight="700">lib/site-config.ts</text>
+  <text x="150" y="73" text-anchor="middle" font-size="14">name, email, links, summary</text>
+
+  <rect x="300" y="20" width="220" height="80" rx="16" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="410" y="50" text-anchor="middle" font-size="18" font-weight="700">lib/resume.ts</text>
+  <text x="410" y="73" text-anchor="middle" font-size="14">experience, skills, education</text>
+
+  <rect x="560" y="20" width="220" height="80" rx="16" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="670" y="50" text-anchor="middle" font-size="18" font-weight="700">content/blog/*.mdx</text>
+  <text x="670" y="73" text-anchor="middle" font-size="14">blog post files</text>
+
+  <rect x="170" y="180" width="220" height="90" rx="16" fill="#f5f3ff" stroke="#7c3aed" stroke-width="2"/>
+  <text x="280" y="215" text-anchor="middle" font-size="18" font-weight="700">Page components</text>
+  <text x="280" y="238" text-anchor="middle" font-size="14">app/(site)/page.tsx</text>
+  <text x="280" y="258" text-anchor="middle" font-size="14">about, resume, projects, blog</text>
+
+  <rect x="430" y="180" width="220" height="90" rx="16" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+  <text x="540" y="215" text-anchor="middle" font-size="18" font-weight="700">Helpers</text>
+  <text x="540" y="238" text-anchor="middle" font-size="14">lib/blog.ts</text>
+  <text x="540" y="258" text-anchor="middle" font-size="14">loads and parses blog files</text>
+
+  <rect x="300" y="330" width="220" height="70" rx="16" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="410" y="360" text-anchor="middle" font-size="18" font-weight="700">Rendered website</text>
+  <text x="410" y="383" text-anchor="middle" font-size="14">what you see in browser</text>
+
+  <path d="M150 100 L260 180" stroke="#4b5563" stroke-width="3" marker-end="url(#arrow2)"/>
+  <path d="M410 100 L410 180" stroke="#4b5563" stroke-width="3" marker-end="url(#arrow2)"/>
+  <path d="M670 100 L560 180" stroke="#4b5563" stroke-width="3" marker-end="url(#arrow2)"/>
+  <path d="M390 225 L430 225" stroke="#4b5563" stroke-width="3" marker-end="url(#arrow2)"/>
+  <path d="M410 270 L410 330" stroke="#4b5563" stroke-width="3" marker-end="url(#arrow2)"/>
+
+  <defs>
+    <marker id="arrow2" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#4b5563"/>
+    </marker>
+  </defs>
+</svg>
+</div>
+
+<h3>What this means in practice</h3>
+<ul>
+<li>If you want to change your <strong>name, title, summary, email, or social links</strong>, edit <code>lib/site-config.ts</code></li>
+<li>If you want to change <strong>experience, education, skills, publication, achievements</strong>, edit <code>lib/resume.ts</code></li>
+<li>If you want to change <strong>project cards</strong>, edit <code>lib/projects.ts</code></li>
+<li>If you want to add a <strong>blog post</strong>, add a new <code>.mdx</code> file in <code>content/blog/</code></li>
+</ul>
+<hr>
+<h2>3. Folder map: where everything lives</h2>
+<table>
+<thead>
+<tr>
+<th>Folder/File</th>
+<th>Purpose</th>
+<th>When you edit it</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><code>app/(site)/page.tsx</code></td>
+<td>Home page</td>
+<td>Change homepage wording/layout</td>
+</tr>
+<tr>
+<td><code>app/(site)/about/page.tsx</code></td>
+<td>About page</td>
+<td>Change about text</td>
+</tr>
+<tr>
+<td><code>app/(site)/resume/page.tsx</code></td>
+<td>Resume page</td>
+<td>Usually no logic change needed unless layout changes</td>
+</tr>
+<tr>
+<td><code>app/(site)/projects/page.tsx</code></td>
+<td>Projects page</td>
+<td>Usually no logic change needed unless layout changes</td>
+</tr>
+<tr>
+<td><code>app/(site)/blog/page.tsx</code></td>
+<td>Blog list page</td>
+<td>Change blog page wording/layout</td>
+</tr>
+<tr>
+<td><code>app/(site)/blog/[slug]/page.tsx</code></td>
+<td>Individual blog page template</td>
+<td>Change blog post page design</td>
+</tr>
+<tr>
+<td><code>components/layout/*</code></td>
+<td>Sidebar, nav, theme toggle, mobile nav</td>
+<td>Change layout/UI</td>
+</tr>
+<tr>
+<td><code>lib/site-config.ts</code></td>
+<td>Profile + contact + links + summary</td>
+<td><strong>Very common update file</strong></td>
+</tr>
+<tr>
+<td><code>lib/resume.ts</code></td>
+<td>Experience, education, skills, publication</td>
+<td><strong>Very common update file</strong></td>
+</tr>
+<tr>
+<td><code>lib/projects.ts</code></td>
+<td>Project cards data</td>
+<td><strong>Very common update file</strong></td>
+</tr>
+<tr>
+<td><code>lib/blog.ts</code></td>
+<td>Blog loader and parser</td>
+<td>Only edit if blog behavior changes</td>
+</tr>
+<tr>
+<td><code>content/blog/*.mdx</code></td>
+<td>Blog posts</td>
+<td><strong>Add/edit posts here</strong></td>
+</tr>
+<tr>
+<td><code>public/avatar.jpg</code></td>
+<td>Your profile image</td>
+<td>Replace image here</td>
+</tr>
+<tr>
+<td><code>public/rss.xml</code></td>
+<td>Generated RSS file</td>
+<td>Auto-generated, do not hand-edit</td>
+</tr>
+<tr>
+<td><code>scripts/generate-rss.ts</code></td>
+<td>Creates RSS feed</td>
+<td>Only edit if RSS logic changes</td>
+</tr>
+<tr>
+<td><code>scripts/preview.mjs</code></td>
+<td>Local static preview server</td>
+<td>Usually do not edit</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>4. Exact places you will update in the future</h2>
+<h2>A. Update your profile details</h2>
+<p>Edit:</p>
+<pre><code class="language-ts">lib/site-config.ts
+</code></pre>
+<p>Change these fields:</p>
+<ul>
+<li><code>title</code></li>
+<li><code>description</code></li>
+<li><code>author.name</code></li>
+<li><code>author.role</code></li>
+<li><code>author.summary</code></li>
+<li><code>author.location</code></li>
+<li><code>author.availability</code></li>
+<li><code>contact.email</code></li>
+<li><code>contact.phone</code></li>
+<li><code>socialLinks</code></li>
+</ul>
+<h3>Mental model</h3>
+<p>Think of <code>site-config.ts</code> as the <strong>identity card</strong> of the website.</p>
+<hr>
+<h2>B. Update experience, skills, education</h2>
+<p>Edit:</p>
+<pre><code class="language-ts">lib/resume.ts
+</code></pre>
+<p>Main arrays inside this file:</p>
+<ul>
+<li><code>experience</code></li>
+<li><code>education</code></li>
+<li><code>skills</code></li>
+<li><code>publications</code></li>
+<li><code>achievements</code></li>
+</ul>
+<h3>Example</h3>
+<p>If you get a new job:</p>
+<ol>
+<li>open <code>lib/resume.ts</code></li>
+<li>add a new object to <code>experience</code></li>
+<li>update title, company, period, highlights</li>
+</ol>
+<hr>
+<h2>C. Update projects</h2>
+<p>Edit:</p>
+<pre><code class="language-ts">lib/projects.ts
+</code></pre>
+<p>Each project has fields like:</p>
+<ul>
+<li><code>title</code></li>
+<li><code>category</code></li>
+<li><code>period</code></li>
+<li><code>summary</code></li>
+<li><code>stack</code></li>
+<li><code>highlights</code></li>
+</ul>
+<h3>Mental model</h3>
+<p>This file is a <strong>projects database</strong> for the website.</p>
+<hr>
+<h2>D. Add a new blog post</h2>
+<p>Add a file here:</p>
+<pre><code class="language-bash">content/blog/my-new-post.mdx
+</code></pre>
+<h3>Blog file structure</h3>
+<pre><code class="language-md">---
+title: &quot;My new post title&quot;
+description: &quot;Short summary of the post&quot;
+date: &quot;2026-05-20&quot;
+tags:
+  - Engineering
+  - Backend
+featured: false
+---
+
+Start writing here.
+
+&lt;!-- more --&gt;
+
+More content continues here.
+</code></pre>
+<h3>Important notes</h3>
+<ul>
+<li>File extension must be <code>.mdx</code></li>
+<li>File name becomes the blog URL slug</li>
+<li><code>title</code>, <code>description</code>, and <code>date</code> are required</li>
+<li><code>featured: true</code> shows the post more prominently</li>
+<li><code>&lt;!-- more --&gt;</code> helps create the excerpt</li>
+</ul>
+<hr>
+<h2>E. Update your photo</h2>
+<p>Replace:</p>
+<pre><code class="language-bash">public/avatar.jpg
+</code></pre>
+<p>Keep the same name if you want the current code to continue working with no changes.</p>
+<hr>
+<h2>5. TypeScript for a beginner: what it is</h2>
+<p>You said you do not know TypeScript well, so here is the practical explanation.</p>
+<h2>TypeScript in one sentence</h2>
+<p><strong>TypeScript is JavaScript with type labels.</strong></p>
+<p>Those type labels help the editor and build process tell you:</p>
+<ul>
+<li>what kind of data is expected</li>
+<li>what you are allowed to pass</li>
+<li>where mistakes happen before the site breaks</li>
+</ul>
+<h3>Simple comparison</h3>
+<pre><code class="language-js">// JavaScript
+const name = &quot;Deepali&quot;;
+</code></pre>
+<pre><code class="language-ts">// TypeScript
+const name: string = &quot;Deepali&quot;;
+</code></pre>
+<h3>Meaning</h3>
+<ul>
+<li><code>const</code> means value does not change</li>
+<li><code>name</code> is the variable name</li>
+<li><code>: string</code> means this value must be text</li>
+</ul>
+<hr>
+<h2>6. TypeScript concepts used in your project</h2>
+<h2>A. Type aliases</h2>
+<p>Example from your project:</p>
+<pre><code class="language-ts">type NavItem = {
+  href: string;
+  label: string;
+  icon: LucideIcon;
+};
+</code></pre>
+<h3>What it means</h3>
+<p>This says:</p>
+<blockquote>
+<p>A <code>NavItem</code> must be an object with:</p>
+<ul>
+<li><code>href</code> as text</li>
+<li><code>label</code> as text</li>
+<li><code>icon</code> as a Lucide icon type</li>
+</ul>
+</blockquote>
+<p>So if you add a broken navigation item, TypeScript warns you.</p>
+<hr>
+<h2>B. Function parameters with types</h2>
+<p>Example:</p>
+<pre><code class="language-ts">function Stat({ label, value }: { label: string; value: string }) {
+  ...
+}
+</code></pre>
+<h3>Meaning</h3>
+<p>This function expects an object with:</p>
+<ul>
+<li><code>label</code> as text</li>
+<li><code>value</code> as text</li>
+</ul>
+<p>If you pass a number instead of text, TypeScript catches it.</p>
+<hr>
+<h2>C. Arrays of objects</h2>
+<p>Example:</p>
+<pre><code class="language-ts">export const experience = [
+  {
+    title: &quot;Senior Software Engineer&quot;,
+    company: &quot;Airbase - By Paylocity&quot;,
+    ...
+  },
+];
+</code></pre>
+<h3>Meaning</h3>
+<p>This is just a list of entries.<br>Your pages loop over this list and render cards automatically.</p>
+<p>That means:</p>
+<ul>
+<li>you change the data once</li>
+<li>the UI updates automatically</li>
+</ul>
+<hr>
+<h2>D. <code>async</code> functions</h2>
+<p>Example from blog loading:</p>
+<pre><code class="language-ts">export async function getAllPosts() {
+  ...
+}
+</code></pre>
+<h3>Meaning</h3>
+<p>This function does work that may take time:</p>
+<ul>
+<li>reading files</li>
+<li>loading blog content</li>
+<li>parsing content</li>
+</ul>
+<p><code>async</code> means JavaScript waits properly for that work.</p>
+<hr>
+<h2>E. Why <code>.ts</code> and <code>.tsx</code> both exist</h2>
+<ul>
+<li><code>.ts</code> = TypeScript file without JSX UI markup</li>
+<li><code>.tsx</code> = TypeScript file that returns React UI</li>
+</ul>
+<h3>In your project</h3>
+<ul>
+<li><code>lib/resume.ts</code> -&gt; data file</li>
+<li><code>app/(site)/page.tsx</code> -&gt; page UI file</li>
+</ul>
+<hr>
+<h2>7. TypeScript flow chart for this project</h2>
+<div class="diagram">
+<svg viewBox="0 0 820 280" xmlns="http://www.w3.org/2000/svg">
+  <rect x="40" y="85" width="180" height="90" rx="16" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/>
+  <text x="130" y="118" text-anchor="middle" font-size="18" font-weight="700">Typed data</text>
+  <text x="130" y="141" text-anchor="middle" font-size="14">site-config.ts</text>
+  <text x="130" y="161" text-anchor="middle" font-size="14">resume.ts / projects.ts</text>
+
+  <rect x="320" y="85" width="180" height="90" rx="16" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="410" y="118" text-anchor="middle" font-size="18" font-weight="700">Components</text>
+  <text x="410" y="141" text-anchor="middle" font-size="14">pages read data</text>
+  <text x="410" y="161" text-anchor="middle" font-size="14">and render UI</text>
+
+  <rect x="600" y="85" width="180" height="90" rx="16" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="690" y="118" text-anchor="middle" font-size="18" font-weight="700">TypeScript checks</text>
+  <text x="690" y="141" text-anchor="middle" font-size="14">missing fields?</text>
+  <text x="690" y="161" text-anchor="middle" font-size="14">wrong data shape?</text>
+
+  <path d="M220 130 L320 130" stroke="#4b5563" stroke-width="3" marker-end="url(#arrow3)"/>
+  <path d="M500 130 L600 130" stroke="#4b5563" stroke-width="3" marker-end="url(#arrow3)"/>
+
+  <defs>
+    <marker id="arrow3" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#4b5563"/>
+    </marker>
+  </defs>
+</svg>
+</div>
+
+<h3>Beginner rule of thumb</h3>
+<p>If you see <code>: string</code>, <code>: number</code>, <code>type Something = {...}</code>, or <code>Promise&lt;...&gt;</code>, do not panic.</p>
+<p>Usually it just means:</p>
+<blockquote>
+<p>&quot;This variable/function expects a certain shape of data.&quot;</p>
+</blockquote>
+<hr>
+<h2>8. How blog posts work internally</h2>
+<p>Your blog is <strong>file-based</strong>.</p>
+<p>That means:</p>
+<ol>
+<li>you create a file in <code>content/blog/</code></li>
+<li><code>lib/blog.ts</code> reads all <code>.mdx</code> files</li>
+<li>frontmatter is parsed</li>
+<li>reading time is calculated</li>
+<li>blog index and blog detail pages render automatically</li>
+<li>RSS and sitemap use that same blog data</li>
+</ol>
+<div class="diagram">
+<svg viewBox="0 0 820 330" xmlns="http://www.w3.org/2000/svg">
+  <rect x="40" y="120" width="170" height="80" rx="16" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="125" y="150" text-anchor="middle" font-size="18" font-weight="700">content/blog/*.mdx</text>
+  <text x="125" y="173" text-anchor="middle" font-size="14">your blog files</text>
+
+  <rect x="260" y="120" width="170" height="80" rx="16" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/>
+  <text x="345" y="150" text-anchor="middle" font-size="18" font-weight="700">lib/blog.ts</text>
+  <text x="345" y="173" text-anchor="middle" font-size="14">reads + parses posts</text>
+
+  <rect x="480" y="40" width="170" height="80" rx="16" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="565" y="70" text-anchor="middle" font-size="18" font-weight="700">Blog index page</text>
+  <text x="565" y="93" text-anchor="middle" font-size="14">/blog</text>
+
+  <rect x="480" y="200" width="170" height="80" rx="16" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+  <text x="565" y="230" text-anchor="middle" font-size="18" font-weight="700">Blog detail page</text>
+  <text x="565" y="253" text-anchor="middle" font-size="14">/blog/[slug]</text>
+
+  <rect x="700" y="120" width="90" height="80" rx="16" fill="#fef2f2" stroke="#dc2626" stroke-width="2"/>
+  <text x="745" y="150" text-anchor="middle" font-size="18" font-weight="700">RSS</text>
+  <text x="745" y="173" text-anchor="middle" font-size="14">rss.xml</text>
+
+  <path d="M210 160 L260 160" stroke="#4b5563" stroke-width="3" marker-end="url(#arrow4)"/>
+  <path d="M430 155 L480 95" stroke="#4b5563" stroke-width="3" marker-end="url(#arrow4)"/>
+  <path d="M430 165 L480 235" stroke="#4b5563" stroke-width="3" marker-end="url(#arrow4)"/>
+  <path d="M650 160 L700 160" stroke="#4b5563" stroke-width="3" marker-end="url(#arrow4)"/>
+
+  <defs>
+    <marker id="arrow4" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#4b5563"/>
+    </marker>
+  </defs>
+</svg>
+</div>
+
+<hr>
+<h2>9. How the website is built and hosted</h2>
+<h3>Local development</h3>
+<pre><code class="language-bash">cd /Users/deepalityagi/Desktop/personal-website
+npm run dev
+</code></pre>
+<p>Open:</p>
+<pre><code class="language-bash">http://localhost:3000
+</code></pre>
+<p>If port <code>3000</code> is busy:</p>
+<pre><code class="language-bash">PORT=4321 npm run dev
+</code></pre>
+<hr>
+<h2>10. Build and deploy flow chart</h2>
+<div class="diagram">
+<svg viewBox="0 0 820 310" xmlns="http://www.w3.org/2000/svg">
+  <rect x="30" y="115" width="150" height="80" rx="16" fill="#eef2ff" stroke="#4338ca" stroke-width="2"/>
+  <text x="105" y="145" text-anchor="middle" font-size="18" font-weight="700">Edit files</text>
+  <text x="105" y="168" text-anchor="middle" font-size="14">content + config</text>
+
+  <rect x="220" y="115" width="150" height="80" rx="16" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="295" y="145" text-anchor="middle" font-size="18" font-weight="700">Test locally</text>
+  <text x="295" y="168" text-anchor="middle" font-size="14">npm run dev</text>
+
+  <rect x="410" y="115" width="150" height="80" rx="16" fill="#ecfeff" stroke="#0891b2" stroke-width="2"/>
+  <text x="485" y="145" text-anchor="middle" font-size="18" font-weight="700">Build</text>
+  <text x="485" y="168" text-anchor="middle" font-size="14">npm run build</text>
+
+  <rect x="600" y="115" width="180" height="80" rx="16" fill="#fff7ed" stroke="#ea580c" stroke-width="2"/>
+  <text x="690" y="145" text-anchor="middle" font-size="18" font-weight="700">Push + host</text>
+  <text x="690" y="168" text-anchor="middle" font-size="14">GitHub + Vercel/Netlify</text>
+
+  <path d="M180 155 L220 155" stroke="#4b5563" stroke-width="3" marker-end="url(#arrow5)"/>
+  <path d="M370 155 L410 155" stroke="#4b5563" stroke-width="3" marker-end="url(#arrow5)"/>
+  <path d="M560 155 L600 155" stroke="#4b5563" stroke-width="3" marker-end="url(#arrow5)"/>
+
+  <defs>
+    <marker id="arrow5" markerWidth="10" markerHeight="10" refX="8" refY="3" orient="auto">
+      <polygon points="0 0, 10 3, 0 6" fill="#4b5563"/>
+    </marker>
+  </defs>
+</svg>
+</div>
+
+<h3>Important deploy setting</h3>
+<p>Set this environment variable in hosting:</p>
+<pre><code class="language-bash">NEXT_PUBLIC_SITE_URL=https://your-real-domain.com
+</code></pre>
+<p>Why?</p>
+<p>Because your metadata, RSS, and sitemap need the real website URL.</p>
+<hr>
+<h2>11. How to push this code to GitHub</h2>
+<p>If your repo is not connected yet:</p>
+<pre><code class="language-bash">cd /Users/deepalityagi/Desktop/personal-website
+git init
+git add .
+git commit -m &quot;Initial personal website&quot;
+git branch -M main
+git remote add origin https://github.com/YOUR-USERNAME/YOUR-REPO.git
+git push -u origin main
+</code></pre>
+<p>If GitHub repo already exists and remote is already connected:</p>
+<pre><code class="language-bash">cd /Users/deepalityagi/Desktop/personal-website
+git add .
+git commit -m &quot;Update website content&quot;
+git push
+</code></pre>
+<hr>
+<h2>12. What to edit before you host</h2>
+<p>Here is your final pre-host checklist.</p>
+<table>
+<thead>
+<tr>
+<th>Task</th>
+<th>File</th>
+<th>Required?</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>Update real domain</td>
+<td>hosting env var <code>NEXT_PUBLIC_SITE_URL</code></td>
+<td>Yes</td>
+</tr>
+<tr>
+<td>Update profile text</td>
+<td><code>lib/site-config.ts</code></td>
+<td>Usually</td>
+</tr>
+<tr>
+<td>Update experience</td>
+<td><code>lib/resume.ts</code></td>
+<td>When job details change</td>
+</tr>
+<tr>
+<td>Update projects</td>
+<td><code>lib/projects.ts</code></td>
+<td>When project details change</td>
+</tr>
+<tr>
+<td>Add new blogs</td>
+<td><code>content/blog/*.mdx</code></td>
+<td>Anytime</td>
+</tr>
+<tr>
+<td>Replace avatar</td>
+<td><code>public/avatar.jpg</code></td>
+<td>Optional</td>
+</tr>
+<tr>
+<td>Rebuild locally</td>
+<td><code>npm run build</code></td>
+<td>Yes before deploy</td>
+</tr>
+</tbody></table>
+<hr>
+<h2>13. Beginner cheat sheet: how to read the code</h2>
+<h3>If you see this:</h3>
+<pre><code class="language-ts">export const projects = [...]
+</code></pre>
+<p>It means:</p>
+<blockquote>
+<p>&quot;This file is exporting data so other files can use it.&quot;</p>
+</blockquote>
+<h3>If you see this:</h3>
+<pre><code class="language-ts">import { projects } from &quot;@/lib/projects&quot;;
+</code></pre>
+<p>It means:</p>
+<blockquote>
+<p>&quot;Bring the <code>projects</code> data from that file into this file.&quot;</p>
+</blockquote>
+<h3>If you see this:</h3>
+<pre><code class="language-tsx">{projects.map((project) =&gt; (...))}
+</code></pre>
+<p>It means:</p>
+<blockquote>
+<p>&quot;Loop over every project and render one card for each.&quot;</p>
+</blockquote>
+<h3>If you see this:</h3>
+<pre><code class="language-ts">type Something = { ... }
+</code></pre>
+<p>It means:</p>
+<blockquote>
+<p>&quot;Define the shape of data.&quot;</p>
+</blockquote>
+<h3>If you see this:</h3>
+<pre><code class="language-ts">Promise&lt;BlogPost[]&gt;
+</code></pre>
+<p>It means:</p>
+<blockquote>
+<p>&quot;This function will finish later and eventually return a list of blog posts.&quot;</p>
+</blockquote>
+<hr>
+<h2>14. If you only remember 5 things, remember these</h2>
+<ol>
+<li><strong>Profile info lives in <code>lib/site-config.ts</code></strong></li>
+<li><strong>Resume info lives in <code>lib/resume.ts</code></strong></li>
+<li><strong>Projects live in <code>lib/projects.ts</code></strong></li>
+<li><strong>Blogs are new <code>.mdx</code> files in <code>content/blog/</code></strong></li>
+<li><strong>Set <code>NEXT_PUBLIC_SITE_URL</code> before hosting</strong></li>
+</ol>
+<hr>
+<h2>15. Your fastest update workflow</h2>
+<p>When you want to update the site later:</p>
+<ol>
+<li>edit the right content file</li>
+<li>run <code>npm run dev</code></li>
+<li>check in browser</li>
+<li>run <code>npm run build</code></li>
+<li>push to GitHub</li>
+<li>deploy</li>
+</ol>
+<hr>
+<h2>16. Final simple summary</h2>
+<p>This project is already structured in a good beginner-friendly way:</p>
+<ul>
+<li><strong>content files</strong> hold your actual information</li>
+<li><strong>page files</strong> decide how it looks</li>
+<li><strong>TypeScript</strong> protects data shape and reduces mistakes</li>
+<li><strong>Next.js</strong> turns everything into a real site</li>
+<li><strong>build + deploy</strong> turns it into a hosted website</li>
+</ul>
+<p>If you stay focused on:</p>
+<ul>
+<li><code>lib/site-config.ts</code></li>
+<li><code>lib/resume.ts</code></li>
+<li><code>lib/projects.ts</code></li>
+<li><code>content/blog/*.mdx</code></li>
+</ul>
+<p>you will be able to maintain most of the site without touching deeper logic.</p>
+</body>
+</html>
